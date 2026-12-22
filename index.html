@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beast Bounders</title>
+<meta name="description" content="Beast Bounders: an online pixel-art game of tribes, castles and beasts. Hatch eggs, raise pets, raid flags and survive the Wilds.">
+<style>
+  :root { --bg:#14151c; --panel:#1e2030; --line:#2e3148; --text:#e8e6f0; --dim:#a4a2b8;
+          --fire:#ff7a3d; --water:#4aa3ff; --air:#e8e27a; --earth:#6fd46a; --gold:#ffd34d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 system-ui, "Segoe UI", sans-serif; }
+  img { image-rendering:pixelated; max-width:100%; display:block; }
+  header { text-align:center; padding:56px 20px 40px; background:radial-gradient(ellipse at top, #2a2d48, var(--bg) 70%); }
+  header img { margin:0 auto; width:min(560px, 92vw); }
+  header p { color:var(--dim); max-width:640px; margin:20px auto 0; font-size:19px; }
+  .badge { display:inline-block; margin-top:22px; padding:6px 16px; border:1px solid var(--gold); color:var(--gold);
+           border-radius:999px; font-size:14px; letter-spacing:.08em; text-transform:uppercase; }
+  main { max-width:1080px; margin:0 auto; padding:0 20px 60px; }
+  h2 { font-size:28px; margin:56px 0 18px; }
+  .tribes { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; }
+  .tribe { background:var(--panel); border:1px solid var(--line); border-top:4px solid; border-radius:10px; padding:16px 18px; }
+  .tribe b { font-size:20px; }
+  .tribe p { margin:6px 0 0; color:var(--dim); font-size:15px; }
+  .feature { display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:center; margin:36px 0; }
+  .feature:nth-child(even) .shot { order:2; }
+  .shot { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#000; }
+  .feature h3 { margin:0 0 8px; font-size:22px; }
+  .feature p { margin:0; color:var(--dim); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .card h4 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--dim); font-size:15px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border-radius:10px; overflow:hidden; }
+  td { padding:9px 14px; border-bottom:1px solid var(--line); font-size:15px; }
+  td:first-child { width:170px; color:var(--gold); font-family:ui-monospace, Consolas, monospace; }
+  footer { text-align:center; color:var(--dim); font-size:14px; padding:30px 20px 50px; border-top:1px solid var(--line); }
+  @media (max-width:760px) { .feature { grid-template-columns:1fr; } .feature:nth-child(even) .shot { order:0; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="img/title.png" alt="Beast Bounders">
+  <p>An online pixel-art adventure for four tribes. Hatch beasts, raise them into champions, guard your castle's flag and push into the Wilds, where the bosses live.</p>
+  <span class="badge">In development</span>
+</header>
+
+<main>
+  <h2>Pick a tribe</h2>
+  <div class="tribes">
+    <div class="tribe" style="border-top-color:var(--fire)"><b style="color:var(--fire)">Fire</b><p>Hot-headed beasts from the lava fields in the north-east.</p></div>
+    <div class="tribe" style="border-top-color:var(--water)"><b style="color:var(--water)">Water</b><p>The coast and lakes of the south-east are theirs.</p></div>
+    <div class="tribe" style="border-top-color:var(--air)"><b style="color:var(--air)">Air</b><p>Fast fliers from the snowy highlands of the north-west.</p></div>
+    <div class="tribe" style="border-top-color:var(--earth)"><b style="color:var(--earth)">Earth</b><p>Tough beasts from the deep forests of the south-west.</p></div>
+  </div>
+
+  <h2>The world</h2>
+  <section>
+    <div class="feature">
+      <div class="shot"><img src="img/map.png" alt="World map with four castles around the Wilds"></div>
+      <div><h3>Four castles, one dark heart</h3><p>Each tribe holds a castle in its own corner of the map. Roads link them, and in the middle lies the Wilds: the further in you go, the more dangerous it gets, and the better the loot. Bosses wait at the edges of the Wilds.</p></div>
+    </div>
+    <div class="feature">
+      <div class="shot"><img src="img/eggs.png" alt="The hatchery and egg improver"></div>
+      <div><h3>Hatch and raise beasts</h3><p>Castle pets lay tribe eggs in the hatchery. Feed plain Beast Eggs into an egg to power it up, from one star all the way to a seven-star Mythic Egg. Higher tiers hatch far stronger beasts, but they take longer to level and to evolve.</p></div>
+    </div>
+    <div class="feature">
+      <div class="shot"><img src="img/flag.png" alt="A flag raid inside the Water castle"></div>
+      <div><h3>Flag raids</h3><p>When a raid begins, every castle raises its flag and the castle pets rush out to guard it. Steal an enemy flag, carry it home to your own flag post, and defend yours while you do it.</p></div>
+    </div>
+    <div class="feature">
+      <div class="shot"><img src="img/merchant.png" alt="A wandering merchant on the road"></div>
+      <div><h3>Wandering merchants</h3><p>Traders roam the roads with eggs, gate books and rare finds. Look for the trader's cart on the road and press E to trade.</p></div>
+    </div>
+    <div class="feature">
+      <div class="shot"><img src="img/castle.png" alt="The castle forge and enchanting altar"></div>
+      <div><h3>Build up your castle</h3><p>Forge weapons and tools, enchant gear with gems you mine, salvage what you don't need, and grow crops on the castle farm. The whole tribe shares the castle, so everyone's work counts.</p></div>
+    </div>
+  </section>
+
+  <h2>More to do</h2>
+  <div class="grid">
+    <div class="card"><h4>Gate dungeons</h4><p>Open a gate with a gate book and fight through a separate world. Falling inside is forgiven, but you can't go back into that gate.</p></div>
+    <div class="card"><h4>Seasons</h4><p>Each world runs for a season. When it ends the gold is reset for a fresh start, and the richest players are rewarded.</p></div>
+    <div class="card"><h4>Danger and loot</h4><p>Die out in the world and your bag spills where you fell, gems included. Get back to it before someone else does.</p></div>
+    <div class="card"><h4>Skills and moves</h4><p>Learn skills from tomes, equip moves for your beast, and pick a role like Hunter or Farmer.</p></div>
+    <div class="card"><h4>Day and night</h4><p>Night falls across the world on a timer, and the world changes with it.</p></div>
+    <div class="card"><h4>Tribe scoreboard</h4><p>Coins, members online and raid wins for every tribe, always on screen.</p></div>
+  </div>
+
+  <h2>Controls</h2>
+  <table>
+    <tr><td>WASD</td><td>Move</td></tr>
+    <tr><td>Mouse</td><td>Aim</td></tr>
+    <tr><td>1-4 / clicks</td><td>Attacks</td></tr>
+    <tr><td>5 6 7</td><td>Skills</td></tr>
+    <tr><td>E</td><td>Talk, mine, harvest</td></tr>
+    <tr><td>C</td><td>Tame</td></tr>
+    <tr><td>H</td><td>Hatch an egg</td></tr>
+    <tr><td>T / Q / Space</td><td>Put away, follow or stay, call your beast</td></tr>
+    <tr><td>F / G</td><td>Health / mana potion</td></tr>
+    <tr><td>V</td><td>Recall home</td></tr>
+    <tr><td>Z</td><td>Tribe power (Air can fly)</td></tr>
+    <tr><td>M / I / K</td><td>Map / bag / moves</td></tr>
+    <tr><td>Enter</td><td>Chat (! for tribe chat)</td></tr>
+    <tr><td>F1 / F2</td><td>Help / rebind keys and controller</td></tr>
+  </table>
+  <p style="color:var(--dim)">Types: Water beats Fire, Fire beats Air, Air beats Earth, Earth beats Water.</p>
+</main>
+
+<footer>Beast Bounders is still being built. Screenshots are from a work-in-progress version.</footer>
+</body>
+</html>
